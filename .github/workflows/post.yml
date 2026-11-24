@@ -46,5 +46,5 @@ jobs:
         run: |
           git config user.name "ai-influencers-poster"
           git config user.email "poster@users.noreply.github.com"
-          git add posted_log.json log.txt last_run.txt 2>/dev/null || true
+          for f in posted_log.json log.txt last_run.txt; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || (git commit -q -m "poster run $(date '+%Y-%m-%d %H:%M')" && git push -q)
