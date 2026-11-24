@@ -1,0 +1,50 @@
+name: AI influencers poster
+
+on:
+  schedule:
+    # times are UTC. 01:31 UTC = 09:31 Ulaanbaatar. Later runs catch up anything that failed or ran late.
+    - cron: "31 1,2,3,5 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "normal = post what is due today, check = test the tokens, dry = show what would be posted"
+        default: "normal"
+        type: choice
+        options: [normal, check, dry]
+
+concurrency:
+  group: poster
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TZ: Asia/Ulaanbaatar
+      IG_TOKEN_KAI: ${{ secrets.IG_TOKEN_KAI }}
+      IG_TOKEN_JUNO: ${{ secrets.IG_TOKEN_JUNO }}
+      IG_TOKEN_WREN: ${{ secrets.IG_TOKEN_WREN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Run poster
+        run: |
+          case "${{ github.event.inputs.mode }}" in
+            check) python post.py --check ;;
+            dry)   python post.py --dry-run ;;
+            *)     python post.py ;;
+          esac
+      - name: Save what was posted
+        if: always()
+        run: |
+          git config user.name "ai-influencers-poster"
+          git config user.email "poster@users.noreply.github.com"
+          git add posted_log.json log.txt last_run.txt 2>/dev/null || true
+          git diff --cached --quiet || (git commit -q -m "poster run $(date '+%Y-%m-%d %H:%M')" && git push -q)

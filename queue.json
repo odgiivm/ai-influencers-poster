@@ -1,0 +1,185 @@
+{
+ "accounts": [
+  {
+   "name": "kai",
+   "username": "kai.plainmoney",
+   "secret": "IG_TOKEN_KAI",
+   "items": [
+    {
+     "key": "kai31",
+     "file": "videos/kai31.mp4",
+     "monday_only": false,
+     "caption": "Not to feel bad. To see the direction. Up a little is a win. Not financial advice.\n.\n#networth #personalfinance #moneytips #plainenglish"
+    },
+    {
+     "key": "kai33",
+     "file": "videos/kai33.mp4",
+     "monday_only": false,
+     "caption": "Write the list before the sales start. Anything else is just spending with a discount sticker. Not financial advice.\n.\n#blackfriday #budgeting #savingmoney #personalfinance"
+    },
+    {
+     "key": "kai34",
+     "file": "videos/kai34.mp4",
+     "monday_only": false,
+     "caption": "No hacks needed. On-time payments and low balances do most of the work. Not financial advice.\n.\n#creditscore #personalfinance #plainenglish #moneytips"
+    },
+    {
+     "key": "kai35",
+     "file": "videos/kai35.mp4",
+     "monday_only": false,
+     "caption": "Most of the \"need\" fades after two days. If it's still there, buy it guilt-free. Not financial advice.\n.\n#cybermonday #impulsebuying #budgeting #personalfinance"
+    },
+    {
+     "key": "kai36",
+     "file": "videos/kai36.mp4",
+     "monday_only": false,
+     "caption": "Decide the total, then divide by people. Thoughtful beats expensive every time. Not financial advice.\n.\n#giftbudget #budgeting #holidayspending #personalfinance"
+    },
+    {
+     "key": "kai37",
+     "file": "videos/kai37.mp4",
+     "monday_only": false,
+     "caption": "Income minus spending is the whole game. Make that number bigger, slowly. Not financial advice.\n.\n#budgeting #personalfinance #plainenglish #moneytips"
+    },
+    {
+     "key": "kai38",
+     "file": "videos/kai38.mp4",
+     "monday_only": false,
+     "caption": "Search your bank app for \"monthly\". Ten minutes, and it usually pays for a dinner. Not financial advice.\n.\n#subscriptions #budgeting #savingmoney #personalfinance"
+    },
+    {
+     "key": "kai25",
+     "file": "videos/kai25.mp4",
+     "monday_only": true,
+     "caption": "Dumb Money Monday. Buying the outfit felt like starting. It wasn't. Return window check this week? Not financial advice.\n.\n#dumbmoneymonday #impulsebuying #budgeting #personalfinance"
+    },
+    {
+     "key": "kai32",
+     "file": "videos/kai32.mp4",
+     "monday_only": true,
+     "caption": "Dumb Money Monday. The fees did most of the damage. Now I cook twice a week and order once. Check your app history. Not financial advice.\n.\n#dumbmoneymonday #fooddelivery #budgeting #personalfinance"
+    },
+    {
+     "key": "kai39",
+     "file": "videos/kai39.mp4",
+     "monday_only": true,
+     "caption": "Dumb Money Monday, month wrap. Before buying the next thing, use the last thing. Yes, the blender finally works. Not financial advice.\n.\n#dumbmoneymonday #budgeting #personalfinance #moneytips"
+    }
+   ]
+  },
+  {
+   "name": "juno",
+   "username": "juno.greenflags",
+   "secret": "IG_TOKEN_JUNO",
+   "items": [
+    {
+     "key": "juno30",
+     "file": "videos/juno30.mp4",
+     "caption": "Fireworks are nice. A quiet Sunday that feels easy is better. What does your perfect boring Sunday look like?\n.\n#greenflags #relationshipgoals #healthyrelationships #datingadvice"
+    },
+    {
+     "key": "juno31",
+     "file": "videos/juno31.mp4",
+     "caption": "It's not about the coffee. It's that you were worth remembering. What's the small thing someone remembered about you?\n.\n#greenflags #datingadvice #healthyrelationships #littlethings"
+    },
+    {
+     "key": "juno32",
+     "file": "videos/juno32.mp4",
+     "caption": "Love trusts. Control checks. If you're explaining every message, that's not normal. If this one hits close, talk to someone you trust.\n.\n#redflags #healthyrelationships #relationshipadvice #selfworth"
+    },
+    {
+     "key": "juno33",
+     "file": "videos/juno33.mp4",
+     "caption": "First dates are mostly nerves. If there's nothing wrong, give it a second and a third. Save this for the next \"no spark\" moment.\n.\n#firstdate #datingadvice #datingtips #greenflags"
+    },
+    {
+     "key": "juno34",
+     "file": "videos/juno34.mp4",
+     "caption": "If every ex was \"crazy\", the common factor might be them. Kindness about the past is a green flag. Agree?\n.\n#redflags #greenflags #datingadvice #relationshipadvice"
+    },
+    {
+     "key": "juno35",
+     "file": "videos/juno35.mp4",
+     "caption": "\"I'm sorry I snapped. Can we start again?\" is one of the most romantic sentences there is. How do you make up after a fight?\n.\n#healthyrelationships #couplesadvice #communication #greenflags"
+    },
+    {
+     "key": "juno36",
+     "file": "videos/juno36.mp4",
+     "caption": "Wanting time to yourself isn't rejection. The right person gets that you come back better. Do you need alone time to recharge?\n.\n#greenflags #introvert #healthyrelationships #datingadvice"
+    },
+    {
+     "key": "juno37",
+     "file": "videos/juno37.mp4",
+     "caption": "You don't need a perfect reason to leave a situation that keeps feeling off. \"Hmm\" is enough. Send this to someone who needs it.\n.\n#selfworth #datingadvice #redflags #relationshipadvice"
+    },
+    {
+     "key": "juno38",
+     "file": "videos/juno38.mp4",
+     "caption": "Two hours, two cups, zero dollars. You find out fast if you actually enjoy each other's company. Save this for the next sunny day.\n.\n#cheapdates #dateideas #datingadvice #greenflags"
+    },
+    {
+     "key": "juno39",
+     "file": "videos/juno39.mp4",
+     "caption": "End of the month reminder: wanting kindness, effort and honesty is not asking for too much. See you next month.\n.\n#selfworth #greenflags #datingadvice #healthyrelationships"
+    }
+   ]
+  },
+  {
+   "name": "wren",
+   "username": "wren.receipts",
+   "secret": "IG_TOKEN_WREN",
+   "items": [
+    {
+     "key": "wren30",
+     "file": "videos/wren30.mp4",
+     "caption": "Muscles recover and get stronger between workouts, not during them. Take the day off without the guilt. General information only, not medical advice.\n.\n#restday #fitnessmyths #receiptscheck #healthyhabits"
+    },
+    {
+     "key": "wren31",
+     "file": "videos/wren31.mp4",
+     "caption": "Receipts check: losing water isn't losing fat, and laxatives aren't meant for daily use. Enjoy tea for the taste. General information only, not medical advice.\n.\n#receiptscheck #detoxmyths #healthmyths #wellness"
+    },
+    {
+     "key": "wren32",
+     "file": "videos/wren32.mp4",
+     "caption": "Short walks after meals can help your body handle blood sugar, and they feel nice. Easy, free, boring. General information only, not medical advice.\n.\n#walking #healthyhabits #receiptscheck #wellness"
+    },
+    {
+     "key": "wren33",
+     "file": "videos/wren33.mp4",
+     "caption": "Eat breakfast if it helps you, skip it if it doesn't. What matters more is your whole day. General information only, not medical advice.\n.\n#nutritionmyths #receiptscheck #healthmyths #wellness"
+    },
+    {
+     "key": "wren34",
+     "file": "videos/wren34.mp4",
+     "caption": "Most people sleep better in a slightly cool, dark room. Cheaper than any sleep gadget. General information only, not medical advice.\n.\n#sleeptips #healthyhabits #receiptscheck #evidencebased"
+    },
+    {
+     "key": "wren35",
+     "file": "videos/wren35.mp4",
+     "caption": "Strength training helps bones, joints and everyday energy. Bulk takes years of very specific effort. Start light. General information only, not medical advice.\n.\n#strengthtraining #fitnessmyths #receiptscheck #healthyhabits"
+    },
+    {
+     "key": "wren36",
+     "file": "videos/wren36.mp4",
+     "caption": "When fat comes out, sugar often goes in for taste. Check the sugar line, not just the front of the pack. General information only, not medical advice.\n.\n#nutritionmyths #receiptscheck #foodlabels #healthmyths"
+    },
+    {
+     "key": "wren37",
+     "file": "videos/wren37.mp4",
+     "caption": "Daylight helps set your body clock and many people feel better for it. If low mood lasts, talk to a doctor. General information only, not medical advice.\n.\n#winterwellness #healthyhabits #receiptscheck #morningroutine"
+    },
+    {
+     "key": "wren38",
+     "file": "videos/wren38.mp4",
+     "caption": "Receipts check: it's mostly expensive sugar water with the fibre removed. Eat the whole fruit instead. General information only, not medical advice.\n.\n#receiptscheck #detoxmyths #healthmyths #wellnesstrends"
+    },
+    {
+     "key": "wren39",
+     "file": "videos/wren39.mp4",
+     "caption": "Every trend this month came back to the same boring basics. Which myth surprised you most? General information only, not medical advice.\n.\n#receiptscheck #healthyhabits #wellness #evidencebased"
+    }
+   ]
+  }
+ ]
+}

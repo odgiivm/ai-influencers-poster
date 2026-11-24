@@ -1,0 +1,16 @@
+# AI influencers poster (cloud)
+
+Posts one talking reel a day to each of @kai.plainmoney, @juno.greenflags and @wren.receipts from GitHub Actions, so the laptop can be off.
+
+- `queue.json` - the reels waiting, per account, in order, with captions. Kai's `monday_only` reels (Dumb Money Monday) only go out on Mondays.
+- `videos/` - the reel files.
+- `posted_log.json` - what has been posted (the poster updates it itself).
+- `log.txt` - run log. `last_run.txt` - time of the last run.
+
+When it runs: every day at about 09:31 Ulaanbaatar time, Kai -> Juno -> Wren, 4 minutes apart. Runs at 10:31, 11:31 and 13:31 catch up anything that failed. An account never posts twice in one day. If a day is missed, that day is just skipped.
+
+Tokens are the repository secrets `IG_TOKEN_KAI`, `IG_TOKEN_JUNO`, `IG_TOKEN_WREN` (Settings -> Secrets and variables -> Actions). They are never stored in the files. They expire around 22 Dec 2026: make new long-lived tokens and paste them into the same secrets before then.
+
+Run by hand: Actions tab -> "AI influencers poster" -> Run workflow (normal / check / dry).
+
+Adding reels: put the mp4 in `videos/` and add an item to that account's list in `queue.json`.
