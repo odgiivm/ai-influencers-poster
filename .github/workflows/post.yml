@@ -2,8 +2,9 @@ name: AI influencers poster
 
 on:
   schedule:
-    # times are UTC. 01:31 UTC = 09:31 Ulaanbaatar. Later runs catch up anything that failed or ran late.
-    - cron: "31 1,2,3,5 * * *"
+    # times are UTC. 02:05 UTC = 6:05 pm US Pacific (winter) = 10:05 Ulaanbaatar next day.
+    # 03:05 and 04:05 UTC (7 and 8 pm Pacific) catch up anything that failed or ran late.
+    - cron: "5 2,3,4 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -24,7 +25,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      TZ: Asia/Ulaanbaatar
+      TZ: America/Los_Angeles
       IG_TOKEN_KAI: ${{ secrets.IG_TOKEN_KAI }}
       IG_TOKEN_JUNO: ${{ secrets.IG_TOKEN_JUNO }}
       IG_TOKEN_WREN: ${{ secrets.IG_TOKEN_WREN }}
