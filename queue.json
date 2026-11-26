@@ -64,6 +64,104 @@
      "file": "videos/kai39.mp4",
      "monday_only": true,
      "caption": "Dumb Money Monday, month wrap. Before buying the next thing, use the last thing. Yes, the blender finally works. Not financial advice.\n.\n#dumbmoneymonday #budgeting #personalfinance #moneytips"
+    },
+    {
+     "key": "kai40",
+     "file": "videos/kai40.mp4",
+     "caption": "Bank Speak, Translated, episode six. The low rate is the bait. Read the line after it. Not financial advice.\n.\n#personalfinance #budgeting #bankspeak #plainenglish",
+     "test": "A",
+     "monday_only": false
+    },
+    {
+     "key": "kai41",
+     "file": "videos/kai41.mp4",
+     "caption": "Check your drawers. Tag the friend with five half-used gift cards. Not financial advice.\n.\n#personalfinance #budgeting #giftcards #moneytips",
+     "test": "B",
+     "monday_only": false
+    },
+    {
+     "key": "kai42",
+     "file": "videos/kai42.mp4",
+     "caption": "Cheap can be expensive. Divide by how often you'll use it. Not financial advice.\n.\n#personalfinance #budgeting #mindfulspending #moneytips",
+     "test": "A",
+     "monday_only": false
+    },
+    {
+     "key": "kai43",
+     "file": "videos/kai43.mp4",
+     "caption": "What people show off is spending. Wealth is the part you can't see. Not financial advice.\n.\n#personalfinance #budgeting #wealth #moneymindset",
+     "test": "B",
+     "monday_only": false
+    },
+    {
+     "key": "kai44",
+     "file": "videos/kai44.mp4",
+     "caption": "Ten minutes, one number. When did you last check yours? Not financial advice.\n.\n#personalfinance #budgeting #savingmoney #moneytips",
+     "test": "A",
+     "monday_only": false
+    },
+    {
+     "key": "kai45",
+     "file": "videos/kai45.mp4",
+     "caption": "One rule, a lot fewer regrets. Save it for the next big purchase. Not financial advice.\n.\n#personalfinance #budgeting #moneyrules #mindfulspending",
+     "test": "B",
+     "monday_only": false
+    },
+    {
+     "key": "kai46",
+     "file": "videos/kai46.mp4",
+     "caption": "Write the return date down when you buy, not when you remember. Not financial advice.\n.\n#personalfinance #budgeting #holidayspending #moneytips",
+     "test": "A",
+     "monday_only": false
+    },
+    {
+     "key": "kai47",
+     "file": "videos/kai47.mp4",
+     "caption": "Three numbers, ten minutes. Do it before New Year's. Not financial advice.\n.\n#personalfinance #budgeting #yearendreview #plainenglish",
+     "test": "B",
+     "monday_only": false
+    },
+    {
+     "key": "kai48",
+     "file": "videos/kai48.mp4",
+     "caption": "Bank Speak, Translated, episode seven. Set a reminder for month eleven. Not financial advice.\n.\n#personalfinance #budgeting #bankspeak #plainenglish",
+     "test": "A",
+     "monday_only": false
+    },
+    {
+     "key": "kai49",
+     "file": "videos/kai49.mp4",
+     "caption": "When did you last use yours? Not financial advice.\n.\n#personalfinance #budgeting #freethings #frugalliving",
+     "test": "B",
+     "monday_only": false
+    },
+    {
+     "key": "kai50",
+     "file": "videos/kai50.mp4",
+     "caption": "A simple rule that makes you think twice at the checkout. Not financial advice.\n.\n#personalfinance #budgeting #minimalism #impulsebuying",
+     "test": "A",
+     "monday_only": false
+    },
+    {
+     "key": "kai51",
+     "file": "videos/kai51.mp4",
+     "caption": "Saying it out loud gets easier every time. Send this to your budget buddy. Not financial advice.\n.\n#personalfinance #budgeting #loudbudgeting #moneytips",
+     "test": "B",
+     "monday_only": false
+    },
+    {
+     "key": "kai52",
+     "file": "videos/kai52.mp4",
+     "caption": "Dumb Money Monday, week seven. Rushing costs extra. What's your late-gift story? Not financial advice.\n.\n#personalfinance #budgeting #dumbmoneymonday #holidayspending",
+     "test": "A",
+     "monday_only": true
+    },
+    {
+     "key": "kai53",
+     "file": "videos/kai53.mp4",
+     "caption": "Dumb Money Monday, year wrap. Confess yours in the comments. Not financial advice.\n.\n#personalfinance #budgeting #dumbmoneymonday #subscriptions",
+     "test": "B",
+     "monday_only": true
     }
    ]
   },
