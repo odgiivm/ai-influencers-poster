@@ -3,8 +3,10 @@ name: AI influencers poster
 on:
   schedule:
     # times are UTC. 02:05 UTC = 6:05 pm US Pacific (winter) = 10:05 Ulaanbaatar next day.
-    # 03:05 and 04:05 UTC (7 and 8 pm Pacific) catch up anything that failed or ran late.
-    - cron: "5 2,3,4 * * *"
+    # GitHub often starts these hours late or skips some, so it also checks every 2 hours;
+    # each account still posts only once per posting day (5 pm to 5 pm Pacific).
+    - cron: "5 2 * * *"
+    - cron: "23 */2 * * *"
   workflow_dispatch:
     inputs:
       mode:

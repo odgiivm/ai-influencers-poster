@@ -7,7 +7,7 @@ Posts one talking reel a day to each of @kai.plainmoney, @juno.greenflags and @w
 - `posted_log.json` - what has been posted (the poster updates it itself).
 - `log.txt` - run log. `last_run.txt` - time of the last run.
 
-When it runs: every day at about 6:05 pm US Pacific time (9:05 pm Eastern; 10:05 the next morning in Ulaanbaatar), Kai -> Juno -> Wren, 4 minutes apart. Runs at 7:05 and 8:05 pm Pacific catch up anything that failed. Days are counted in Pacific time, so Kai's Monday reels go out on a US Monday (Tuesday morning in Ulaanbaatar). An account never posts twice in one Pacific day. In summer (US daylight time) everything is one hour later: 7:05 pm Pacific. Times in log.txt are Pacific. If a day is missed, that day is just skipped.
+When it runs: every day at about 6:05 pm US Pacific time (9:05 pm Eastern; 10:05 the next morning in Ulaanbaatar), Kai -> Juno -> Wren, 4 minutes apart. GitHub often starts scheduled runs late, so the poster also checks every 2 hours: a posting day runs from 5 pm to 5 pm Pacific, and the first run in it posts (so a late run still posts, just later). Days are counted in Pacific time, so Kai's Monday reels go out on a US Monday (Tuesday morning in Ulaanbaatar). An account never posts twice in one Pacific day. In summer (US daylight time) everything is one hour later: 7:05 pm Pacific. Times in log.txt are Pacific. If a day is missed, that day is just skipped.
 
 Tokens are the repository secrets `IG_TOKEN_KAI`, `IG_TOKEN_JUNO`, `IG_TOKEN_WREN` (Settings -> Secrets and variables -> Actions). They are never stored in the files. They expire around 22 Dec 2026: make new long-lived tokens and paste them into the same secrets before then.
 

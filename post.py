@@ -1,7 +1,7 @@
 """
 Juno / Wren / Kai - automatic Instagram reel poster (GitHub Actions).
 
-Each run, every account that has not posted yet today (US Pacific date) posts the
+Each run, every account that has not posted yet in the current posting day (5 pm to 5 pm US Pacific) posts the
 next reel in its queue (queue.json), Kai -> Juno -> Wren, 4 minutes apart.
 Kai's "monday_only" reels (Dumb Money Monday) only go out on Mondays; on other
 days Kai posts his next regular reel. A missed day is simply skipped - nothing
@@ -28,7 +28,8 @@ QUEUE = os.path.join(HERE, "queue.json")
 POSTED = os.path.join(HERE, "posted_log.json")
 LOG_TXT = os.path.join(HERE, "log.txt")
 API = "https://graph.instagram.com/v23.0"
-EARLIEST = dt.time(17, 0)  # US Pacific time; nothing is posted before 5 pm PT
+DAY_START_HOUR = 17       # a "posting day" runs from 5 pm Pacific to 5 pm the next day
+# GitHub often starts scheduled runs hours late, so any run inside the posting day still posts.
 GAP_MINUTES = 4
 TOKENS = []                # filled in at start so scrub() can hide them
 
@@ -170,7 +171,7 @@ def main(args):
     queue = load(QUEUE, {"accounts": []})
     posted = load(POSTED, {})
     now = dt.datetime.now()
-    today = now.date()
+    today = (now - dt.timedelta(hours=DAY_START_HOUR)).date()   # the posting day this run belongs to
     for a in queue["accounts"]:
         TOKENS.append(os.environ.get(a["secret"], "").strip())
 
@@ -187,9 +188,6 @@ def main(args):
         return
 
     dry = "--dry-run" in args
-    if not dry and now.time() < EARLIEST:
-        log(f"Too early ({now:%H:%M} Pacific), nothing posted.")
-        return
 
     did_post = False
     for a, tok in zip(queue["accounts"], TOKENS):
