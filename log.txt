@@ -261,3 +261,36 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram could not process the video (status {st}).")
 RuntimeError: Instagram could not process the video (status ERROR).
 
+2026-12-03 22:53:00  Posting kai38 to @kai.plainmoney...
+2026-12-03 22:53:16    video hosted via tmpfiles.org
+2026-12-03 22:56:58  FAILED kai38 for @kai.plainmoney: Instagram could not process the video (status ERROR). (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 135, in post_reel
+    raise RuntimeError(f"Instagram could not process the video (status {st}).")
+RuntimeError: Instagram could not process the video (status ERROR).
+
+2026-12-03 23:00:58  Posting juno37 to @juno.greenflags...
+2026-12-03 23:01:14    video hosted via tmpfiles.org
+2026-12-03 23:05:47  FAILED juno37 for @juno.greenflags: Instagram could not process the video (status ERROR). (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 135, in post_reel
+    raise RuntimeError(f"Instagram could not process the video (status {st}).")
+RuntimeError: Instagram could not process the video (status ERROR).
+
+2026-12-03 23:09:47  Posting wren37 to @wren.receipts...
+2026-12-03 23:10:03    video hosted via tmpfiles.org
+2026-12-03 23:13:46  FAILED wren37 for @wren.receipts: Instagram could not process the video (status ERROR). (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 135, in post_reel
+    raise RuntimeError(f"Instagram could not process the video (status {st}).")
+RuntimeError: Instagram could not process the video (status ERROR).
+
