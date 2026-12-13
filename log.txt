@@ -1746,3 +1746,42 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram could not process the video (status {st}).")
 RuntimeError: Instagram could not process the video (status ERROR).
 
+2026-12-13 07:52:05  Posting kai38 to @kai.plainmoney...
+2026-12-13 07:52:39  FAILED kai38 for @kai.plainmoney: Could not host the video (tmpfiles.org: 'data' | tmpfiles.org: 'data' | catbox: Invalid uploader | catbox: Invalid uploader) (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 126, in post_reel
+    url = upload_public(os.path.join(HERE, item["file"]))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 118, in upload_public
+    raise RuntimeError("Could not host the video (" + " | ".join(errors[-4:]) + ")")
+RuntimeError: Could not host the video (tmpfiles.org: 'data' | tmpfiles.org: 'data' | catbox: Invalid uploader | catbox: Invalid uploader)
+
+2026-12-13 07:56:39  Posting juno37 to @juno.greenflags...
+2026-12-13 07:57:11  FAILED juno37 for @juno.greenflags: Could not host the video (tmpfiles.org: Expecting value: line 1 column 1 (char 0) | tmpfiles.org: Expecting value: line 1 column 1 (char 0) | catbox: Invalid uploader | catbox: Invalid uploader) (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 126, in post_reel
+    url = upload_public(os.path.join(HERE, item["file"]))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 118, in upload_public
+    raise RuntimeError("Could not host the video (" + " | ".join(errors[-4:]) + ")")
+RuntimeError: Could not host the video (tmpfiles.org: Expecting value: line 1 column 1 (char 0) | tmpfiles.org: Expecting value: line 1 column 1 (char 0) | catbox: Invalid uploader | catbox: Invalid uploader)
+
+2026-12-13 08:01:11  Posting wren37 to @wren.receipts...
+2026-12-13 08:01:47  FAILED wren37 for @wren.receipts: Could not host the video (tmpfiles.org: Expecting value: line 1 column 1 (char 0) | tmpfiles.org: Expecting value: line 1 column 1 (char 0) | catbox: Invalid uploader | catbox: Invalid uploader) (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 126, in post_reel
+    url = upload_public(os.path.join(HERE, item["file"]))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 118, in upload_public
+    raise RuntimeError("Could not host the video (" + " | ".join(errors[-4:]) + ")")
+RuntimeError: Could not host the video (tmpfiles.org: Expecting value: line 1 column 1 (char 0) | tmpfiles.org: Expecting value: line 1 column 1 (char 0) | catbox: Invalid uploader | catbox: Invalid uploader)
+
