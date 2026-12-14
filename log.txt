@@ -1893,3 +1893,36 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
 RuntimeError: Instagram API error on 17841480850151366/media: {"message": "An unexpected error has occurred. Please retry your request later.", "type": "OAuthException", "is_transient": true, "code": 2, "fbtrace_id": "AU8uix4kf6VDDqFAB3jsByF"}
 
+2026-12-14 06:36:17  Posting kai38 to @kai.plainmoney...
+2026-12-14 06:36:37    video hosted via tmpfiles.org
+2026-12-14 06:40:24  FAILED kai38 for @kai.plainmoney: Instagram could not process the video (status ERROR). (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 135, in post_reel
+    raise RuntimeError(f"Instagram could not process the video (status {st}).")
+RuntimeError: Instagram could not process the video (status ERROR).
+
+2026-12-14 06:44:24  Posting juno37 to @juno.greenflags...
+2026-12-14 06:44:44    video hosted via tmpfiles.org
+2026-12-14 06:48:20  FAILED juno37 for @juno.greenflags: Instagram could not process the video (status ERROR). (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 135, in post_reel
+    raise RuntimeError(f"Instagram could not process the video (status {st}).")
+RuntimeError: Instagram could not process the video (status ERROR).
+
+2026-12-14 06:52:20  Posting wren37 to @wren.receipts...
+2026-12-14 06:52:40    video hosted via tmpfiles.org
+2026-12-14 06:56:16  FAILED wren37 for @wren.receipts: Instagram could not process the video (status ERROR). (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 135, in post_reel
+    raise RuntimeError(f"Instagram could not process the video (status {st}).")
+RuntimeError: Instagram could not process the video (status ERROR).
+
