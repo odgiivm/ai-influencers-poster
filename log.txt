@@ -1851,3 +1851,45 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram could not process the video (status {st}).")
 RuntimeError: Instagram could not process the video (status ERROR).
 
+2026-12-13 20:05:36  Posting kai38 to @kai.plainmoney...
+2026-12-13 20:05:53    video hosted via tmpfiles.org
+2026-12-13 20:05:54  FAILED kai38 for @kai.plainmoney: Instagram API error on 17841443012505517/media: {"message": "An unexpected error has occurred. Please retry your request later.", "type": "OAuthException", "is_transient": true, "code": 2, "fbtrace_id": "Aw8d4pnorEjuIh-MtxI6mnP"} (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 127, in post_reel
+    c = api("POST", f"{ig_id}/media", token, media_type="REELS", video_url=url, caption=item["caption"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 74, in api
+    raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
+RuntimeError: Instagram API error on 17841443012505517/media: {"message": "An unexpected error has occurred. Please retry your request later.", "type": "OAuthException", "is_transient": true, "code": 2, "fbtrace_id": "Aw8d4pnorEjuIh-MtxI6mnP"}
+
+2026-12-13 20:09:54  Posting juno37 to @juno.greenflags...
+2026-12-13 20:10:11    video hosted via tmpfiles.org
+2026-12-13 20:10:11  FAILED juno37 for @juno.greenflags: Instagram API error on 17841446343555879/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "AmbIz05ZfH-h21boRZwsA9j"} (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 127, in post_reel
+    c = api("POST", f"{ig_id}/media", token, media_type="REELS", video_url=url, caption=item["caption"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 74, in api
+    raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
+RuntimeError: Instagram API error on 17841446343555879/media: {"message": "An unknown error has occurred.", "type": "OAuthException", "code": 1, "fbtrace_id": "AmbIz05ZfH-h21boRZwsA9j"}
+
+2026-12-13 20:14:11  Posting wren37 to @wren.receipts...
+2026-12-13 20:14:29    video hosted via tmpfiles.org
+2026-12-13 20:14:33  FAILED wren37 for @wren.receipts: Instagram API error on 17841480850151366/media: {"message": "An unexpected error has occurred. Please retry your request later.", "type": "OAuthException", "is_transient": true, "code": 2, "fbtrace_id": "AU8uix4kf6VDDqFAB3jsByF"} (will try again at the next run)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 213, in main
+    mid, link = post_reel(tok, ig_id, item)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 127, in post_reel
+    c = api("POST", f"{ig_id}/media", token, media_type="REELS", video_url=url, caption=item["caption"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 74, in api
+    raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
+RuntimeError: Instagram API error on 17841480850151366/media: {"message": "An unexpected error has occurred. Please retry your request later.", "type": "OAuthException", "is_transient": true, "code": 2, "fbtrace_id": "AU8uix4kf6VDDqFAB3jsByF"}
+
