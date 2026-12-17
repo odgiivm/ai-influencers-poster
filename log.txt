@@ -1929,3 +1929,6 @@ RuntimeError: Instagram could not process the video (status ERROR).
 2026-12-16 22:35:21  Posting kai38 to @kai.plainmoney...
 2026-12-16 22:35:21    video link: GitHub
 2026-12-16 22:35:52  POSTED kai38 to @kai.plainmoney https://www.instagram.com/reel/DhCjCwzTQyP/
+2026-12-16 22:57:03  @kai.plainmoney: token works (account @kai.plainmoney)
+2026-12-16 22:57:03  @juno.greenflags: token works (account @juno.greenflags)
+2026-12-16 22:57:03  @wren.receipts: token works (account @wren.receipts)
