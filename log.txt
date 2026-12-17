@@ -1932,3 +1932,9 @@ RuntimeError: Instagram could not process the video (status ERROR).
 2026-12-16 22:57:03  @kai.plainmoney: token works (account @kai.plainmoney)
 2026-12-16 22:57:03  @juno.greenflags: token works (account @juno.greenflags)
 2026-12-16 22:57:03  @wren.receipts: token works (account @wren.receipts)
+2026-12-16 23:05:46  Posting juno37 to @juno.greenflags...
+2026-12-16 23:05:46    video link: GitHub
+2026-12-16 23:06:35  POSTED juno37 to @juno.greenflags https://www.instagram.com/reel/DhCmjBeprqz/
+2026-12-16 23:10:35  Posting wren37 to @wren.receipts...
+2026-12-16 23:10:36    video link: GitHub
+2026-12-16 23:11:15  POSTED wren37 to @wren.receipts https://www.instagram.com/reel/DhCnE7rOHtY/
