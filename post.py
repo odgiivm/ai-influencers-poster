@@ -13,6 +13,7 @@ They are never printed or written to any file.
   python post.py            post what is due today
   python post.py --check    test the three tokens
   python post.py --dry-run  show what would be posted today, post nothing
+  python post.py --only kai  post for one account only (ignores the daily try limit)
 """
 import datetime as dt
 import json
@@ -27,6 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 QUEUE = os.path.join(HERE, "queue.json")
 POSTED = os.path.join(HERE, "posted_log.json")
 LOG_TXT = os.path.join(HERE, "log.txt")
+ATTEMPTS = os.path.join(HERE, "attempts.json")
+MAX_TRIES = 2              # failed tries per account per posting day, so a fault cannot burn run after run
+REPO = os.environ.get("GITHUB_REPOSITORY", "odgiivm/ai-influencers-poster")
 API = "https://graph.instagram.com/v23.0"
 DAY_START_HOUR = 17       # a "posting day" runs from 5 pm Pacific to 5 pm the next day
 # GitHub often starts scheduled runs hours late, so any run inside the posting day still posts.
@@ -75,8 +79,18 @@ def api(method, path, token, **params):
     return body
 
 
+def github_url(item):
+    """The repo is public, so Instagram can fetch the video straight from it."""
+    url = f"https://raw.githubusercontent.com/{REPO}/main/{item['file']}"
+    h = requests.head(url, timeout=60)
+    if not h.ok:
+        raise RuntimeError(f"GitHub link not reachable (HTTP {h.status_code})")
+    log("  video link: GitHub")
+    return url
+
+
 def upload_public(path):
-    """Instagram fetches the video from a public URL, so put it on a free temporary host."""
+    """Backup only: put the video on a free temporary host."""
     name = os.path.basename(path)
 
     def uguu(f):
@@ -88,24 +102,20 @@ def upload_public(path):
                           data={"reqtype": "fileupload", "time": "72h"}, files={"fileToUpload": (name, f)}, timeout=300)
         return r.text.strip()
 
-    def tmpfiles(f):
-        r = requests.post("https://tmpfiles.org/api/v1/upload", files={"file": (name, f)}, timeout=300)
-        return r.json()["data"]["url"].replace("http://", "https://").replace("tmpfiles.org/", "tmpfiles.org/dl/", 1)
-
     def catbox(f):
         r = requests.post("https://catbox.moe/user/api.php", data={"reqtype": "fileupload"},
                           files={"fileToUpload": (name, f)}, timeout=300)
         return r.text.strip()
 
     errors = []
-    for label, fn in (("uguu.se", uguu), ("litterbox", litterbox), ("tmpfiles.org", tmpfiles), ("catbox", catbox)):
+    for label, fn in (("uguu.se", uguu), ("litterbox", litterbox), ("catbox", catbox)):
         for _ in range(2):
             try:
                 with open(path, "rb") as f:
                     url = fn(f)
                 if url.startswith("https://"):
                     h = requests.get(url, stream=True, timeout=60)
-                    ok = h.ok and int(h.headers.get("content-length", "1")) > 0
+                    ok = h.ok and "text/html" not in h.headers.get("content-type", "")
                     h.close()
                     if ok:
                         log(f"  video hosted via {label}")
@@ -122,18 +132,30 @@ class Uncertain(RuntimeError):
     pass
 
 
-def post_reel(token, ig_id, item):
-    url = upload_public(os.path.join(HERE, item["file"]))
+class Rejected(RuntimeError):
+    pass
+
+
+def make_container(token, ig_id, item, url):
     c = api("POST", f"{ig_id}/media", token, media_type="REELS", video_url=url, caption=item["caption"],
             share_to_feed="true", is_ai_generated="true")["id"]
     end = time.time() + 600
     while True:
-        st = api("GET", c, token, fields="status_code").get("status_code")
+        info = api("GET", c, token, fields="status_code,status")
+        st = info.get("status_code")
         if st == "FINISHED":
-            break
+            return c
         if st in ("ERROR", "EXPIRED") or time.time() > end:
-            raise RuntimeError(f"Instagram could not process the video (status {st}).")
+            raise Rejected(f"Instagram could not process the video (status {st}: {info.get('status', '')}).")
         time.sleep(10)
+
+
+def post_reel(token, ig_id, item):
+    try:
+        c = make_container(token, ig_id, item, github_url(item))
+    except Exception as e:   # nothing is published yet, so a second source is safe
+        log(f"  GitHub link failed: {e} Trying a temporary host.")
+        c = make_container(token, ig_id, item, upload_public(os.path.join(HERE, item["file"])))
     try:
         mid = api("POST", f"{ig_id}/media_publish", token, creation_id=c)["id"]
     except Exception as first:
@@ -188,10 +210,15 @@ def main(args):
         return
 
     dry = "--dry-run" in args
+    only = args[args.index("--only") + 1] if "--only" in args else None
+    day = today.isoformat()
+    tries = load(ATTEMPTS, {}).get(day, {})   # older days are dropped
 
-    did_post = False
+    did_post = failed = False
     for a, tok in zip(queue["accounts"], TOKENS):
         name = a["name"]
+        if only and name != only:
+            continue
         if any(v.get("account") == name and v.get("date") == today.isoformat() for v in posted.values()):
             continue  # already posted today
         item, left = next_item(a, posted, today)
@@ -204,6 +231,10 @@ def main(args):
             continue
         if not tok:
             log(f"@{a['username']}: secret {a['secret']} is missing, skipped")
+            continue
+        if not only and tries.get(name, 0) >= MAX_TRIES:
+            log(f"@{a['username']}: already failed {MAX_TRIES} times today, waiting until tomorrow")
+            failed = True
             continue
         if did_post:
             time.sleep(GAP_MINUTES * 60)
@@ -223,13 +254,18 @@ def main(args):
             log(f"UNCERTAIN {item['key']}: {e}. Not retried, to avoid a duplicate. Check the profile; "
                 "to retry, remove it from posted_log.json.")
         except Exception as e:
-            log(f"FAILED {item['key']} for @{a['username']}: {e} (will try again at the next run)")
+            log(f"FAILED {item['key']} for @{a['username']}: {e} (try {tries.get(name, 0) + 1} of {MAX_TRIES} today)")
+            failed = True
+            tries[name] = tries.get(name, 0) + 1
+            save(ATTEMPTS, {day: tries})
             with open(LOG_TXT, "a", encoding="utf-8") as f:
                 f.write(scrub(traceback.format_exc()) + "\n")
         did_post = True
 
     with open(os.path.join(HERE, "last_run.txt"), "w") as f:
-        f.write(f"{now:%Y-%m-%d %H:%M} UB\n")
+        f.write(f"{now:%Y-%m-%d %H:%M} Pacific\n")
+    if failed:
+        sys.exit(1)   # show the run as failed, so GitHub can email the owner
 
 
 if __name__ == "__main__":

@@ -14,3 +14,5 @@ Tokens are the repository secrets `IG_TOKEN_KAI`, `IG_TOKEN_JUNO`, `IG_TOKEN_WRE
 Run by hand: Actions tab -> "AI influencers poster" -> Run workflow (normal / check / dry).
 
 Adding reels: put the mp4 in `videos/` and add an item to that account's list in `queue.json`.
+
+Video links (from 17 Dec 2026): Instagram fetches each reel straight from this public repo, with uguu.se / litterbox / catbox only as backup. If the repo is made private again, posting falls back to those hosts and uses up the limited private-repo minutes. After 2 failed tries in a posting day an account waits until the next day (`attempts.json`), and the run shows as failed.

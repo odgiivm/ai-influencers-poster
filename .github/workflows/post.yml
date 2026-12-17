@@ -10,10 +10,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "normal = post what is due today, check = test the tokens, dry = show what would be posted"
+        description: "normal = post what is due today, test-kai/juno/wren = post one account only, check = test the tokens, dry = show what would be posted"
         default: "normal"
         type: choice
-        options: [normal, check, dry]
+        options: [normal, check, dry, test-kai, test-juno, test-wren]
 
 concurrency:
   group: poster
@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 45
     env:
       TZ: America/Los_Angeles
+      MODE: ${{ github.event.inputs.mode }}
       IG_TOKEN_KAI: ${{ secrets.IG_TOKEN_KAI }}
       IG_TOKEN_JUNO: ${{ secrets.IG_TOKEN_JUNO }}
       IG_TOKEN_WREN: ${{ secrets.IG_TOKEN_WREN }}
@@ -39,9 +40,10 @@ jobs:
       - run: pip install -q requests
       - name: Run poster
         run: |
-          case "${{ github.event.inputs.mode }}" in
+          case "$MODE" in
             check) python post.py --check ;;
             dry)   python post.py --dry-run ;;
+            test-*) python post.py --only "${MODE#test-}" ;;
             *)     python post.py ;;
           esac
       - name: Save what was posted
@@ -49,5 +51,5 @@ jobs:
         run: |
           git config user.name "ai-influencers-poster"
           git config user.email "poster@users.noreply.github.com"
-          for f in posted_log.json log.txt last_run.txt; do [ -f "$f" ] && git add "$f"; done
+          for f in posted_log.json log.txt last_run.txt attempts.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || (git commit -q -m "poster run $(date '+%Y-%m-%d %H:%M')" && git push -q)
