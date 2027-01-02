@@ -2160,3 +2160,6 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
 RuntimeError: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "A4yzB1rynR9iAvFiSL6vHHs"}
 
+2027-01-02 07:34:14  @kai.plainmoney: nothing left in the queue for today (only Monday reels left)
+2027-01-02 07:34:14  @juno.greenflags: already failed 2 times today, waiting until tomorrow
+2027-01-02 07:34:14  @wren.receipts: already failed 2 times today, waiting until tomorrow
