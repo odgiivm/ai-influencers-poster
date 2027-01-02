@@ -2139,3 +2139,24 @@ Traceback (most recent call last):
     raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
 RuntimeError: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "Az402DK3kXRdTW45uz5v8pB"}
 
+2027-01-02 00:58:58  @kai.plainmoney: nothing left in the queue for today (only Monday reels left)
+2027-01-02 00:58:58  Posting juno52 to @juno.greenflags...
+2027-01-02 00:58:58  FAILED juno52 for @juno.greenflags: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "AreaE1kB7Ok13D9LKKdMUcp"} (try 2 of 2 today)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 243, in main
+    ig_id = api("GET", "me", tok, fields="user_id")["user_id"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 78, in api
+    raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
+RuntimeError: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "AreaE1kB7Ok13D9LKKdMUcp"}
+
+2027-01-02 01:02:58  Posting wren52 to @wren.receipts...
+2027-01-02 01:02:58  FAILED wren52 for @wren.receipts: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "A4yzB1rynR9iAvFiSL6vHHs"} (try 2 of 2 today)
+Traceback (most recent call last):
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 243, in main
+    ig_id = api("GET", "me", tok, fields="user_id")["user_id"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ai-influencers-poster/ai-influencers-poster/post.py", line 78, in api
+    raise RuntimeError(f"Instagram API error on {path.split('?')[0]}: {json.dumps(body.get('error', body))[:400]}")
+RuntimeError: Instagram API error on me: {"message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.", "type": "OAuthException", "code": 190, "error_subcode": 0, "fbtrace_id": "A4yzB1rynR9iAvFiSL6vHHs"}
+
